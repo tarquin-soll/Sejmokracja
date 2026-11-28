@@ -2,7 +2,7 @@ title: Genoa Conference
 new-page: true
 subtitle: An international economic and political conference
 tags: event
-view-if: year = 1922 and month >= 4
+view-if: year = 0 and month >= 4
 max-visits: 1
 face-image: img/Genoa_conference_1922.jpg
 
