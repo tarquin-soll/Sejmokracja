@@ -66,7 +66,7 @@ is-deck: true
 
 @govt
 title: Government Affairs
-view-if: time >= 4 and pps_in_government == 1008C45
+view-if: time >= 4 and pps_in_government == 1
 card-image: img/Sejm.jpg
 is-deck: true
 
