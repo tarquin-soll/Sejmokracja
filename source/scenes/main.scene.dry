@@ -18,9 +18,9 @@ max-cards: 3
 
 [? if year == 1922 and month == 2 : Pope Pius XI succeeds Pope Benedict XV, to become the 259th pope. ?]
 
-[? if year == 1922 and month == 6 : <span style="color:#000;">We</span><span style="color:#D00;">im</span><span style="color:#FC0;">ar</span> Republic is put into national mourning when foreign minister, <span class="wide_tooltip-wrap">Walther Rathenau<span class="wide_tooltip-tip"><img src="img/portraits/RathenauWalther.jpg"></span></span>, is assasinated by the Organisation Consul due to his Jewish heritage and the Treaty of Rapallo. ?]
+[? if year == 1922 and month == 6 : **<span style="color:#000;">We</span><span style="color:#D00;">im</span><span style="color:#FC0;">ar</span>** Republic is put into national mourning when foreign minister, <span class="wide_tooltip-wrap">Walther Rathenau<span class="wide_tooltip-tip"><img src="img/portraits/RathenauWalther.jpg"></span></span>, is assasinated by the Organisation Consul due to his Jewish heritage and the Treaty of Rapallo. ?]
 
-[? if year == 1922 and month == 10 : <img src="img/MarchOnRome.jpg"><br>A fascist demonstration in <span style="color:#008C45;">It</span><span style="color:#CCC;">a</span><span style="color:#CD212A;">ly</span> dubbed as the "March on Rome" brings the National Fascist Party and Benito Mussolini into power. ?]
+[? if year == 1922 and month == 10 : <img src="img/MarchOnRome.jpg"><br>A fascist demonstration in **<span style="color:#008C45;">It</span><span style="color:#CCC;">a</span><span style="color:#CD212A;">ly</span>** dubbed as the "March on Rome" brings the National Fascist Party and Benito Mussolini into power. ?]
 
 - @party
 - @govt
@@ -47,9 +47,9 @@ max-cards: 4
 
 [? if year == 1922 and month == 2 : Pope Pius XI succeeds Pope Benedict XV, to become the 259th pope. ?]
 
-[? if year == 1922 and month == 6 : <span style="color:#000;">We</span><span style="color:#D00;">im</span><span style="color:#FC0;">ar</span> Republic is put into national mourning when foreign minister, <span class="wide_tooltip-wrap">Walther Rathenau<span class="wide_tooltip-tip"><img src="img/portraits/RathenauWalther.jpg"></span></span>, is assasinated by the Organisation Consul due to his Jewish heritage and the Treaty of Rapallo. ?]
+[? if year == 1922 and month == 6 : **<span style="color:#000;">We</span><span style="color:#D00;">im</span><span style="color:#FC0;">ar</span>** Republic is put into national mourning when foreign minister, <span class="wide_tooltip-wrap">Walther Rathenau<span class="wide_tooltip-tip"><img src="img/portraits/RathenauWalther.jpg"></span></span>, is assasinated by the Organisation Consul due to his Jewish heritage and the Treaty of Rapallo. ?]
 
-[? if year == 1922 and month == 10 : <img src="img/MarchOnRome.jpg"><br>A fascist demonstration in <span style="color:#008C45;">It</span><span style="color:#CCC;">a</span><span style="color:#CD212A;">ly</span> dubbed as the "March on Rome" brings the National Fascist Party and Benito Mussolini into power. ?]
+[? if year == 1922 and month == 10 : <img src="img/MarchOnRome.jpg"><br>A fascist demonstration in **<span style="color:#008C45;">It</span><span style="color:#CCC;">a</span><span style="color:#CD212A;">ly</span>** dubbed as the "March on Rome" brings the National Fascist Party and Benito Mussolini into power. ?]
 
 - @party
 - @govt
