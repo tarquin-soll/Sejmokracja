@@ -104,7 +104,7 @@ Q.soc_agr_wholsom = 0;
 // coalitions
 
 Q.social_agrarian_coalition = parseFloat((Q.pps_sj + Q.psl_w_sj + Q.psl_p_sj).toFixed(1));
-if (Q.social_agrarian_coalition <= 50) {
+if (Q.social_agrarian_coalition <= 60) {
     Q.social_agrarian_coalition == parseFloat((Q.pps_sj + Q.psl_w_sj + Q.psl_p_sj + Q.psl_l_sj).toFixed(1));
     Q.soc_agr_wholsom = 1;
 }
@@ -113,7 +113,7 @@ Q.left_agrarian_coalition = parseFloat((Q.pps_sj + Q.npr_sj + Q.psl_l_sj + Q.psl
 Q.broad_right_coalition = parseFloat((Q.psl_w_sj + Q.psl_p_sj + Q.zln_sj + Q.other_sj + Q.otherright_sj + Q.pschd_sj).toFixed(1));
 Q.conservative_coalition = parseFloat((Q.psl_p_sj + Q.pschd_sj + Q.zln_sj + Q.otherright_sj).toFixed(1));
 Q.chjena_piast = parseFloat((Q.zln_sj + Q.pschd_sj + Q.psl_p_sj).toFixed(1));
-Q.president_government_mandate = parseFloat((Q.npr_sj + Q.psl_w_sj + Q.psl_p_sj + Q.bmn_sj).toFixed(1));
+Q.president_coalition = parseFloat((Q.pps_sj + Q.npr_sj + Q.psl_l_sj + Q.psl_w_sj + Q.psl_p_sj + Q.bmn_sj + Q.other_sj).toFixed(1));
 
 var election_result = {'date': new Date(Q.year, Q.month - 1)};
 for (var party of Q.parties) {
@@ -245,7 +245,7 @@ go-to: coalition_menu
 
 {!</table>!}
 
-**Potential coalition partners:**
+**Potential coalitions:**
 
 Social-Agrarian Coalition (PPS [? if soc_agr_wholsom == 1 : + PSL-L ?]+ PSL-W + PSL-P): [+ social_agrarian_coalition +]%
 
@@ -262,7 +262,13 @@ Broad-Right Coalition (PSL-W + PSL-P + Others + ZLN + PSChD + Other parties): [+
 - @soc_agr_coalition
 - @grand_coalition
 - @broad_coalition
-- @president_government
+- @president_government_1922
+
+@president_government_1922
+title: Piłsudski appoints Sikorski as prime minister.
+subtitle: The Government is supported by us, the NPR, PSL-L, PSL-W, PSL-P, BMN and Others. ([+ president_coalition +]%).
+view-if: social_agrarian_coalition < 50 and grand_coalition < 50
+on-arrival: pps_toleration = 1; npr_toleration = 1; psl_l_toleration = 1; psl_w_toleration = 1; psl_p_toleration = 1; bmn_toleration = 1; other_toleration = 1; prime_minister = "Sikorski"; prime_minister_party = "Independent"
 
 @soc_agr_coalition
 title: We can form a Social-Agrarian Coalition.
@@ -270,8 +276,9 @@ subtitle: PPS [? if soc_agr_wholsom == 1 : + PSL-L ?]+ PSL-W + PSL-P: ([+ social
 unavailable-subtitle: PPS + PSL-L + PSL-W + PSL-P ([+ social_agrarian_coalition +]%) [? if psl_p_relation <= 50 : - We do not have good enough relations with the PSL-P. ?]
 choose-if: social_agrarian_coalition >= 50 and psl_p_relation >= 50
 on-arrival: pps_in_government = 1; psl_w_in_government = 1; psl_p_in_government = 1; psl_l_in_government = 1 if soc_agr_wholsom == 1
+go-to: coalition_discussion
 
-Who should be prime minister?
+Let us discuss the terms.
 
 - @daszynski
 - @witos
@@ -295,12 +302,14 @@ Who should be prime minister?
 title: Let the PSL-P have the prime ministry.
 subtitle: Wincenty Witos will be the prime minister, this is also the preferred candidate of the PSL-W.
 on-arrival: prime_minister_party = "PSL-P"; prime_minister = "Witos"
+view-if: psl_p_in_government == 1
 go-to: ministries
 
 @thugutt
 title: Let the PSL-W have the prime ministry.
 subtitle: Stanisław Thugutt will be the prime minister, This is an unexpected choice, however this may bring the PSL-P closer to the left.
 on-arrival: prime_minister_party = "PSL-W"; prime_minister = "Thugutt"; psl_w_relation += 5; psl_w_left += 1; psl_p_left += 2
+view-if: psl_w_in_government == 1
 go-to: ministries
 
 @daszynski
@@ -313,7 +322,7 @@ go-to: ministries
 @stapinski
 title: Can we convince them to let the PSL-L have the prime ministry?
 subtitle: This is an unexpected choice and will cause us internal dissent, he could be a good social agrarian prime minister but we have to convince the rest of our partners.
-view-if: soc_agr_wholsom
+view-if: psl_l_in_government == 1 and soc_agr_wholsom == 1
 
 - @accept_stapinski
 - @reject_stapinski
@@ -347,14 +356,12 @@ view-if: leverage < 3
 title: The right forms a Broad-Right coalition.
 subtitle: PSL-W + PSL-P + Others + ZLN + PSChD + Other parties: ([+ broad_right_coalition +]%)
 unavailable-subtitle: PSL-W + PSL-P + Others + ZLN + PSChD + Other parties: ([+ broad_right_coalition +]%) [? if president = "Piłsudski" : - President Piłsudski is not willing to form this government. ?]
-choose-if: broad_right_coalition >= 50
+choose-if: broad_right_coalition >= 50 and president != "Piłsudski"
 
-@president_government
-title: [+ president +] forms an extra-parliamentary government.
-subtitle: The government recieves support from the NPR, PSL-W, PSL-P and the BMN: ([+ president_government_mandate +]), we can extend our support to them.
+@coalition_discussion
 go-to: ministries
 
-ggs
+BMN then PSL_P discussion then PSL_W 👍 NPR too?
 
 @ministries
 on-arrival: {!
