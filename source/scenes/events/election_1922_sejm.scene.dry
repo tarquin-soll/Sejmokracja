@@ -285,27 +285,16 @@ choose-if: social_agrarian_coalition >= 50 and psl_p_relation >= 50
 on-arrival: pps_in_government = 1; psl_w_in_government = 1; psl_p_in_government = 1; psl_l_in_government = 1 if soc_agr_wholsom == 1
 go-to: coalition_discussion
 
-Let us discuss the terms.
-
-- @daszynski
-- @witos
-- @thugutt
-- @stapinski
-
 @grand_coalition
 title: We can form a Grand Coalition.
 subtitle: PPS + NPR + PSL-W + PSL-P ([+ grand_coalition +]%)
 unavailable-subtitle: PPS + NPR + PSL-W + PSL-P ([+ grand_coalition +]%) [? if psl_p_relation <= 50 : - We do not have good enough relations with the PSL-P. ?]
 choose-if: grand_coalition >= 50 and psl_p_relation >= 50
 on-arrival: pps_in_government = 1; npr_in_government = 1; psl_w_in_government = 1; psl_p_in_government = 1
-
-Who should be prime minister?
-
-- @daszynski
-- @witos
-- @thugutt
+go-to: coalition_discussion
 
 @witos
+view-if: psl_p_in_government
 title: Let the PSL-P have the prime ministry.
 subtitle: Wincenty Witos will be the prime minister, this is also the preferred candidate of the PSL-W.
 on-arrival: prime_minister_party = "PSL-P"; prime_minister = "Witos"
@@ -313,6 +302,7 @@ view-if: psl_p_in_government == 1
 go-to: ministries
 
 @thugutt
+view-if: psl_w_in_government
 title: Let the PSL-W have the prime ministry.
 subtitle: Stanisław Thugutt will be the prime minister, This is an unexpected choice, however this may bring the PSL-P closer to the left.
 on-arrival: prime_minister_party = "PSL-W"; prime_minister = "Thugutt"; psl_w_relation += 5; psl_w_left += 1; psl_p_left += 2
@@ -327,6 +317,7 @@ on-arrival: prime_minister_party = "PPS"; prime_minister = "Daszyński"; leverag
 go-to: ministries
 
 @stapinski
+view-if: psl_l_in_government
 title: Can we convince them to let the PSL-L have the prime ministry?
 subtitle: This is an unexpected choice and will cause us internal dissent, he could be a good social agrarian prime minister but we have to convince the rest of our partners.
 view-if: psl_l_in_government == 1 and soc_agr_wholsom == 1
@@ -366,26 +357,26 @@ unavailable-subtitle: PSL-W + PSL-P + Others + ZLN + PSChD + Other parties: ([+ 
 choose-if: broad_right_coalition >= 50 and president != "Piłsudski"
 
 @coalition_discussion
-go-to: ministries
 
 Our delegates discusses with the respective parties, what remains are parties skeptical or requiring of terms before entering the government with us.
 
 - @psl_p_discussion: Discuss with the PSL-P
-- @npr_discussion
 - @coalition_menu: On second thoughts...
+- @prime_min: We can now elect a Prime Minister.
 
 @psl_p_discussion
+subtitle: [? if psl_p_agree = 0 : The PSL-P is not yet satisfied with the coalition. ?][? if psl_p_agree = 1 : The PSL-P is satisfied and willing to work with us. ?]
 view-if: psl_p_in_government == 1
 
 Our delegates meet with the PSL-P.
 
 - #psl_p_condition
-- @agreement
+- @psl_p_agreement
 - #psl_p_condition_drop
 - @coalition_discussion: Discuss with other parties.
 
 @psl_p_condition1
-title: Support them for the Prime Ministry
+title: Support them for the Prime Ministry.
 view-if: psl_p_condition1 == 0
 subtitle: If we're capable of getting the Prime Ministry, this will limit our actions
 tags: psl_p_condition
@@ -393,7 +384,7 @@ tags: psl_p_condition
 text
 
 @psl_p_condition2
-title: Support them for the Agricultural Ministry
+title: Support them for the Agricultural Ministry.
 view-if: psl_p_condition2 == 0
 subtitle: This will benefit the PSL-P in getting support towards the peasantry
 on-arrival: psl_w_relation -= 5; psl_w_right += 1; psl_p_coalition_point += 1; psl_p_condition2 += 1
@@ -404,12 +395,25 @@ We have given them a minor concession, the discussion progresses.
 The PSL-W was looking forward to getting the agricultural ministry, they're displeased about the concession.
 
 @psl_p_condition3
-title: Support them for the Prime Ministry
+title: Support them for the Prime Ministry.
 view-if: psl_p_condition3 == 0
 subtitle: If we're capable of getting the Prime Ministry, this will limit our actions
 tags: psl_p_condition
 
 text
+
+@psl_p_agreement
+title: The PSL-P agrees to the coalition.
+unavailable-subtitle: The PSL-P is unsatisfied with the current arrangements.
+on-arrival: psl_p_agree = 1
+go-to:
+
+@prime_min
+
+- @daszynski
+- @witos
+- @thugutt
+- @stapinski
 
 @ministries
 on-arrival: {!
