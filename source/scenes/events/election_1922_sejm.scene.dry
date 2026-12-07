@@ -3,7 +3,7 @@ new-page: true
 tags: event
 priority: -1
 view-if: (year = next_election_year and month >= next_election_month) or (year > next_election_year)
-on-departure: month_actions += 1; in_election = 0; next_election_year = next_election_year + 5; n_elections += 1; next_election_time = time + 60;
+on-departure: in_election = 0; next_election_year = next_election_year + 5; n_elections += 1; next_election_time = time + 60;
 set-jump: post_election_1922_sejm
 face-image: img/fl_pl.webp
 
@@ -100,6 +100,13 @@ Q.coalition_mandate = 0;
 Q.other_coalition_mandate = 0;
 
 Q.soc_agr_wholsom = 0;
+
+// discussions
+
+psl_p_coalition_point = 0;
+psl_p_condition1 = 0;
+psl_p_condition2 = 0;
+psl_p_condition3 = 0;
 
 // coalitions
 
@@ -267,8 +274,8 @@ Broad-Right Coalition (PSL-W + PSL-P + Others + ZLN + PSChD + Other parties): [+
 @president_government_1922
 title: Piłsudski appoints Sikorski as prime minister.
 subtitle: The Government is supported by us, the NPR, PSL-L, PSL-W, PSL-P, BMN and Others. ([+ president_coalition +]%).
-view-if: social_agrarian_coalition < 50 and grand_coalition < 50
-on-arrival: pps_toleration = 1; npr_toleration = 1; psl_l_toleration = 1; psl_w_toleration = 1; psl_p_toleration = 1; bmn_toleration = 1; other_toleration = 1; prime_minister = "Sikorski"; prime_minister_party = "Independent"
+view-if: president == "Piłsudski"
+on-arrival: instability += 1; pps_toleration = 1; npr_toleration = 1; psl_l_toleration = 1; psl_w_toleration = 1; psl_p_toleration = 1; bmn_toleration = 1; other_toleration = 1; prime_minister = "Sikorski"; prime_minister_party = "Independent"
 
 @soc_agr_coalition
 title: We can form a Social-Agrarian Coalition.
@@ -361,14 +368,55 @@ choose-if: broad_right_coalition >= 50 and president != "Piłsudski"
 @coalition_discussion
 go-to: ministries
 
-BMN then PSL_P discussion then PSL_W 👍 NPR too?
+Our delegates discusses with the respective parties, what remains are parties skeptical or requiring of terms before entering the government with us.
+
+- @psl_p_discussion: Discuss with the PSL-P
+- @npr_discussion
+- @coalition_menu: On second thoughts...
+
+@psl_p_discussion
+view-if: psl_p_in_government == 1
+
+Our delegates meet with the PSL-P.
+
+- #psl_p_condition
+- @agreement
+- #psl_p_condition_drop
+- @coalition_discussion: Discuss with other parties.
+
+@psl_p_condition1
+title: Support them for the Prime Ministry
+view-if: psl_p_condition1 == 0
+subtitle: If we're capable of getting the Prime Ministry, this will limit our actions
+tags: psl_p_condition
+
+text
+
+@psl_p_condition2
+title: Support them for the Agricultural Ministry
+view-if: psl_p_condition2 == 0
+subtitle: This will benefit the PSL-P in getting support towards the peasantry
+on-arrival: psl_w_relation -= 5; psl_w_right += 1; psl_p_coalition_point += 1; psl_p_condition2 += 1
+tags: psl_p_condition
+
+We have given them a minor concession, the discussion progresses.
+
+The PSL-W was looking forward to getting the agricultural ministry, they're displeased about the concession.
+
+@psl_p_condition3
+title: Support them for the Prime Ministry
+view-if: psl_p_condition3 == 0
+subtitle: If we're capable of getting the Prime Ministry, this will limit our actions
+tags: psl_p_condition
+
+text
 
 @ministries
 on-arrival: {!
 if (Q.narutowicz_dead == 1 && Q.publicworks_minister_party != "PPS") {
     Q.publicworks_minister = "Rybczyński";
 }
-if (Q.education_minister_party != "PPS") {
+if (Q.education_minister_party != "PPS" && Q.psl_p_in_government) {
     Q.education_minister_party = "PSL-P";
     Q.education_minister = "Rataj";
 }
@@ -377,6 +425,13 @@ if (Q.labor_minister_party != "PPS" && Q.npr_in_government) {
     Q.labor_minister = "Jankowski";
 } else {
     Q.labor_minister = "Darowski"
+}
+if (Q.psl_p_condition2 == 1) {
+    Q.agriculture_minister_party = "PSL-P"
+    Q.agriculture_minister = "Osiecki"
+} else if (Q.agriculture_minister_party != "PPS" && Q.psl_w_in_government) {
+    Q.agriculture_minister_party = "PSL-W"
+    Q.agriculture_minister = "Poniatowski"
 }
 !}
 
