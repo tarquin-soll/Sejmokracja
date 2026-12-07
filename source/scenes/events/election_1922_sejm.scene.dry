@@ -298,11 +298,9 @@ view-if: psl_p_in_government
 title: Let the PSL-P have the prime ministry.
 subtitle: Wincenty Witos will be the prime minister, this is also the preferred candidate of the PSL-W.
 on-arrival: prime_minister_party = "PSL-P"; prime_minister = "Witos"
-view-if: psl_p_in_government == 1
 go-to: ministries
 
 @thugutt
-view-if: psl_w_in_government
 title: Let the PSL-W have the prime ministry.
 subtitle: Stanisław Thugutt will be the prime minister, This is an unexpected choice, however this may bring the PSL-P closer to the left.
 on-arrival: prime_minister_party = "PSL-W"; prime_minister = "Thugutt"; psl_w_relation += 5; psl_w_left += 1; psl_p_left += 2
@@ -317,7 +315,6 @@ on-arrival: prime_minister_party = "PPS"; prime_minister = "Daszyński"; leverag
 go-to: ministries
 
 @stapinski
-view-if: psl_l_in_government
 title: Can we convince them to let the PSL-L have the prime ministry?
 subtitle: This is an unexpected choice and will cause us internal dissent, he could be a good social agrarian prime minister but we have to convince the rest of our partners.
 view-if: psl_l_in_government == 1 and soc_agr_wholsom == 1
