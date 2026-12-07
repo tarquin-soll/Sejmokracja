@@ -426,21 +426,21 @@ on-arrival: psl_p_coalition_point -= 1; psl_p_condition1 = 0
 tags: psl_p_condition_drop
 go-to: psl_p_discussion
 
-@psl_p_condition2
+@psl_p_condition2_drop
 title: Drop out promise to support them for the Agricultural Ministry.
 view-if: psl_p_condition2 == 1
 on-arrival: psl_w_relation += 5; psl_w_right -= 2; psl_p_coalition_point -= 1; psl_p_condition2 = 0
 tags: psl_p_condition_drop
 go-to: psl_p_discussion
 
-@psl_p_condition3
+@psl_p_condition3_drop
 title: Drop our promise to protect large landowning peasants from nationalization and seizure.
 view-if: psl_p_condition3 == 1
 tags: psl_p_condition_drop
 on-arrival: psl_p_coalition_point -= 1; psl_p_condition3 = 0
 go-to: psl_p_discussion
 
-@psl_p_condition4
+@psl_p_condition4_drop
 title: Drop our promise to not touch the educational system.
 view-if: psl_p_condition4 == 1
 tags: psl_p_condition
