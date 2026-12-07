@@ -386,6 +386,7 @@ view-if: psl_p_condition2 == 0
 subtitle: This will benefit the PSL-P in getting support towards the peasantry
 on-arrival: psl_w_relation -= 5; psl_w_right += 1; psl_p_coalition_point += 1; psl_p_condition2 += 1
 tags: psl_p_condition
+go-to: psl_p_discussion
 
 We have given them a minor concession, the discussion progresses.
 
@@ -396,8 +397,13 @@ title: Support them for the Prime Ministry.
 view-if: psl_p_condition3 == 0
 subtitle: If we're capable of getting the Prime Ministry, this will limit our actions
 tags: psl_p_condition
+go-to: psl_p_discussion
 
 text
+
+@temporary
+tags: psl_p_condition_drop
+go-to: psl_p_discussion
 
 @psl_p_agreement
 title: The PSL-P agrees to the coalition.
