@@ -403,7 +403,7 @@ text
 title: The PSL-P agrees to the coalition.
 unavailable-subtitle: The PSL-P is unsatisfied with the current arrangements.
 on-arrival: psl_p_agree = 1
-go-to:
+go-to: psl_p_discussion
 
 @prime_min
 
