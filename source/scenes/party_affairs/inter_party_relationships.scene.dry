@@ -37,17 +37,17 @@ on-arrival: resources -= 1
 go-to: lanckorona if lanckorona_pact = 1; piast_op_2 if psl_p_in_government = 0 and pps_in_government = 0; piast_op if psl_p_in_government = 1 and pps_in_government = 0; piast_coalition if pps_in_government = 1 and psl_p_in_government = 1
 
 @piast_op
-on-arrival: psl_p_relation += 5*(1 - dissent); psl_p_relation += 2*(1 - dissent) if pps_toleration; psl_p_left += 0.5
+on-arrival: psl_p_relation += 5*(1 - dissent); psl_p_relation += 2*(1 - dissent) if pps_toleration; psl_p_left += 1
 
 [? if pps_toleration != 1 : We are currently in opposition to the current government, but that does not preclude the general building of feelings of good will. ?][? if pps_toleration : We are currently tolerating the government, so we are able to build relations with them. ?]
 
 @piast_op_2
-on-arrival: piast_relation += 6*(1 - dissent); psl_p_left += 0.5
+on-arrival: piast_relation += 6*(1 - dissent); psl_p_left += 1
 
 Together with the PSL-P, we share a common opposition to the incumbent cabinet, making improving relations easier.
 
 @piast_coalition
-on-arrival: psl_p_relation += 8*(1 - dissent); psl_p_left += 1
+on-arrival: psl_p_relation += 8*(1 - dissent); psl_p_left += 1.5
 
 We are currently coalition partners with them, so improving relations comes naturally.
 
@@ -86,6 +86,8 @@ view-if: ideology == "internationalist"
 on-arrival: resources -= 1; kpp_relation += 5; nationalist_dissent += 6; center_dissent += 6; internationalist_strength += 6
 
 We are working to repair our relationship with the KPP and settle our previous disputes.
+
+Our delegations are upset at our attempt to rectify our relations with the Soviet-aligned KPP.
 
 @pps_alone
 
