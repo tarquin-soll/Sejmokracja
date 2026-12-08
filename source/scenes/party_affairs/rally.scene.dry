@@ -39,7 +39,7 @@ Our speakers defend the republican system and rail against the monarchists and a
 @pacifism
 on-arrival: pacifism += 1.5; pps_nationalism -= 1; nationalism -= 2*(1 - dissent); workers_pps += 4*(1 - dissent) if pacifism >= 3; unemployed_pps += 3*(1-dissent) if pacifism >= 3; nationalism -= 3*(1-dissent) if pacifism >= 3; petit_pps += 4*(1-dissent) if pacifism >= 3; internationalist_strength -= 5; internationalist_dissent -= 5; nationalist_dissent += 5
 
-Our speakers denounce the military establishment and all the spending entering that black hole. Some adventurous speakers question the responsibility of the military elites in organizing the Great War.
+Our speakers denounce the military establishment and all the spending entering that black hole.
 
 [? if pacifism < 3 : Given the volume of nationalist indoctrination in our society, it is difficult to argue so vehemently against the military. ?]
 [? if pacifism >= 3 : Since we have consistently made pacifism a theme of our campaign, the workers are enthusiastic about our message. ?]
@@ -47,7 +47,7 @@ Our speakers denounce the military establishment and all the spending entering t
 @nationalism
 on-arrival: pps_nationalism += 1.5; pacifism -= 1; nationalism += 3*(1 - dissent); workers_pps += 4*(1 - dissent) if nationalism >= 3; unemployed_pps += 3*(1-dissent) if nationalism >= 3; nationalism += 5*(1-dissent) if pps_nationalism >= 3; peasants_pps += 4*(1-dissent) if pacifism >= 3; nationalist_strength -= 5; nationalist_dissent -= 5; internationalist_dissent += 5
 
-Our speakers defends Polish sovereignty and emphasises the necessity of defense. Some adventurous speakers question the responsibility of the military elites in organizing the Great War.
+Our speakers defends Polish sovereignty and emphasises the necessity of defense.
 
 [? if pps_nationalism < 3 : Given that our party have previously supported pacifism, it is difficult to argue for nationalism. ?]
 [? if pps_nationalism >= 3 : Since we have consistently made nationalism a theme of our campaign, the workers are enthusiastic about our message. ?]
