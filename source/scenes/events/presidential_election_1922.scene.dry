@@ -176,9 +176,9 @@ var endorsements = [
     [Q.psl_p_choice, Q.psl_p_pres_votes],
     [Q.npr_choice, Q.npr_pres_votes],
     [Q.bmn_choice, Q.bmn_pres_votes],
-    [Q.other_choice, Q.other_pres_votes]
-    [Q.zln_choice, Q.zln_pres_votes]
-    [Q.pschd_choice, Q.pschd_pres_votes]
+    [Q.other_choice, Q.other_pres_votes],
+    [Q.zln_choice, Q.zln_pres_votes],
+    [Q.pschd_choice, Q.pschd_pres_votes],
     [Q.otherright_choice, Q.otherright_pres_votes]
 ];
 
@@ -351,9 +351,9 @@ var endorsements = [
     [Q.psl_p_choice, Q.psl_p_pres_votes],
     [Q.npr_choice, Q.npr_pres_votes],
     [Q.bmn_choice, Q.bmn_pres_votes],
-    [Q.other_choice, Q.other_pres_votes]
-    [Q.zln_choice, Q.zln_pres_votes]
-    [Q.pschd_choice, Q.pschd_pres_votes]
+    [Q.other_choice, Q.other_pres_votes],
+    [Q.zln_choice, Q.zln_pres_votes],
+    [Q.pschd_choice, Q.pschd_pres_votes],
     [Q.otherright_choice, Q.otherright_pres_votes]
 ];
 
@@ -472,6 +472,55 @@ if (Q.bmn_relation >= 70) {
 @scoutdone2
 on-arrival: {!
 candidates_alive = 0;
+Q.narutowicz_votes = 0;
+Q.daszynski_votes = 0;
+Q.wojciechowski_votes = 0;
+Q.courtenay_votes = 0;
+Q.zamoyski_votes = 0;
+
+var endorsements = [
+    [Q.pps_choice, Q.pps_pres_votes],
+    [Q.psl_l_choice, Q.psl_l_pres_votes],
+    [Q.psl_w_choice, Q.psl_w_pres_votes],
+    [Q.psl_p_choice, Q.psl_p_pres_votes],
+    [Q.npr_choice, Q.npr_pres_votes],
+    [Q.bmn_choice, Q.bmn_pres_votes],
+    [Q.other_choice, Q.other_pres_votes],
+    [Q.zln_choice, Q.zln_pres_votes],
+    [Q.pschd_choice, Q.pschd_pres_votes],
+    [Q.otherright_choice, Q.otherright_pres_votes]
+];
+
+for (var party of endorsements) {
+
+    var choice = party[0];
+    var votes = party[1];
+
+    if (choice == 'Daszynski') {
+        Q.daszynski_votes += votes;
+    } else if (choice == 'Narutowicz') {
+        Q.narutowicz_votes += votes;
+    } else if (choice == 'Wojciechowski') {
+        Q.wojciechowski_votes += votes;
+    } else if (choice == 'Courtenay') {
+        Q.courtenay_votes += votes;
+    } else if (choice == 'Zamoyski') {
+        Q.zamoyski_votes += votes
+    } else if (choice == 'Scatter') {
+        Q.narutowicz_votes += votes * 0.5;
+        Q.wojciechowski_votes += votes * 0.5;
+    } else if (choice == 'ScatterDaszynski') {
+        Q.daszynski_votes += votes * 0.66;
+        Q.narutowicz_votes += votes * 0.17;
+        Q.wojciechowski_votes += votes * 0.17;
+    }
+}
+
+Q.narutowicz_votes = Math.round(Q.narutowicz_votes*10)/10;
+Q.daszynski_votes = Math.round(Q.daszynski_votes*10)/10;
+Q.wojciechowski_votes = Math.round(Q.wojciechowski_votes*10)/10;
+Q.courtenay_votes = Math.round(Q.courtenay_votes*10)/10;
+Q.zamoyski_votes = Math.round(Q.zamoyski_votes*10)/10;
 
 if (Q.narutowicz_dropped == 0) candidates_alive += 1;
 if (Q.daszynski_dropped == 0) candidates_alive += 1;
