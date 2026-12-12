@@ -623,12 +623,12 @@ No plurality yet, a party would be dropped in the next round.
 - @next_round: The next round of voting.
 
 @next_round
+max-visits: 69
 on-arrival: {!
 if (Q.election_finished == 0) {
     Q.round += 1;
 }
 !}
-go-to: scoutdone2
 
 @narutowiczelection
 unavailable-subtitle: WIP
