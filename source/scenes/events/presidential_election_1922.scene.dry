@@ -204,6 +204,12 @@ if (Q.other_choice == 'Courtenay') {
 Q.zamoyski_votes += Q.zln_pres_votes;
 Q.zamoyski_votes += Q.pschd_pres_votes;
 Q.zamoyski_votes += Q.otherright_pres_votes;
+
+Q.narutowicz_votes = Math.round(Q.narutowicz_votes*10)/10;
+Q.daszynski_votes = Math.round(Q.daszynski_votes*10)/10;
+Q.wojciechowski_votes = Math.round(Q.wojciechowski_votes*10)/10;
+Q.courtenay_votes = Math.round(Q.courtenay_votes*10)/10;
+Q.zamoyski_votes = Math.round(Q.zamoyski_votes*10)/10;
 !}
 
 - @npr_scout: Convice the NPR to support <span style="color: #C62828;">Ignacy Daszyński</span>
@@ -330,9 +336,6 @@ The BMN delegates have respectfully declined supporting <span style="color: #C62
 on-arrival: {!
 Q.round = 1;
 
-Q.bmn_choice = 'Scatter';
-Q.other_choice = 'Scatter';
-
 Q.narutowicz_votes = 0;
 Q.daszynski_votes = 0;
 Q.wojciechowski_votes = 0;
@@ -370,6 +373,16 @@ for (var party of endorsements) {
         Q.wojciechowski_votes += votes * 0.17;
     }
 }
+
+Q.narutowicz_votes = Math.round(Q.narutowicz_votes*10)/10;
+Q.daszynski_votes = Math.round(Q.daszynski_votes*10)/10;
+Q.wojciechowski_votes = Math.round(Q.wojciechowski_votes*10)/10;
+Q.courtenay_votes = Math.round(Q.courtenay_votes*10)/10;
+Q.zamoyski_votes = Math.round(Q.zamoyski_votes*10)/10;
+!}
+on-departure: {!
+Q.bmn_choice = 'Scatter';
+Q.other_choice = 'Scatter';
 !}
 
 The first round of voting has concluded.
@@ -438,6 +451,7 @@ if (Q.bmn_choice == 'ScatterDaszynski') {
 
 @bmn_scout2
 go-to: secondround
+max-visits: 1
 on-arrival: {!
 if (Q.bmn_relation >= 70) {
     Q.bmn_choice = 'ScatterDaszynski';
@@ -468,7 +482,10 @@ The [+ round : round +] round of voting has concluded.
 
 No plurality yet, a party would be dropped in the next round.
 
-- @scoutdone2: The next round of voting.
+- @next_round: The next round of voting.
+
+@next_round
+go-to: scoutdone2
 
 @narutowiczelection
 unavailable-subtitle: WIP
