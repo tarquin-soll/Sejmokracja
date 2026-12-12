@@ -79,7 +79,6 @@ Piłsudski attempts to convince Narutowicz...
 @narutoyay
 title: Narutowicz accepts!
 face-image: img/portraits/NarutowiczGabriel.jpg
-on-arrival: narutowicz_votes = (psl_l_pres_votes + psl_w_pres_votes)
 
 With Narutowicz nominated to replace Piłsudski, can he expect the moderates throw their support behind him, especially due to some moderates looking at him as a puppet or tool of Piłsudski?
 
@@ -98,7 +97,7 @@ title: What other candidates will be present in the <span class="wide_tooltip-wr
 @zamoyski
 title: Maurycy Zamoyski.
 subtitle: A non-partisan candidate fielded by the ChZJN. Largest estate and the biggest land owner. Serving as the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** envoy to **<span style="color: #000091;">Pa</span><span style="color: #CCC;">r</span><span style="color: #E1000F;">is</span>**.
-on-arrival: candidate += 1; zamoyski_votes = (zln_pres_votes + pschd_pres_votes + otherright_pres_votes)
+on-arrival: candidate += 1
 go-to: candidate
 max-visits: 1
 face-image: img/portraits/ZamoyskiMaurycy.jpg
@@ -110,7 +109,7 @@ His candidacy is supported by the ChZJN.
 @courtenay
 title: Jan Baudouin de Courtenay.
 subtitle: **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** and <span style="color: #CCC;">**Ru**</span><span style="color: #0036A7;">**ssi**</span><span style="color: #D62718;">**an**</span> Linguist and a staunch supporter for Minority rights.
-on-arrival: candidate += 1; courtenay_votes = (bmn_pres_votes + other_pres_votes)
+on-arrival: candidate += 1
 go-to: candidate
 max-visits: 1
 face-image: img/portraits/CourtenayJan.jpg
@@ -122,7 +121,7 @@ Even though Courtenay isn't expected to win, His candidacy is supported by the B
 @wojciechowski
 title: Stanisław Wojciechowski.
 subtitle: A Moderate member of the PSL-P, former Interior Minister
-on-arrival: candidate += 1; wojciechowski_votes = (npr_pres_votes + psl_p_pres_votes)
+on-arrival: candidate += 1
 go-to: candidate
 max-visits: 1
 face-image: img/portraits/WojciechowskiStanisław.jpg
@@ -156,6 +155,56 @@ We have chosen to field <span class="wide_tooltip-wrap">Ignacy Dasyznski<span cl
 - @scouting: Scout out potential endorsement.
 
 @scouting
+on-arrival: {!
+
+// Initial vote count for negotiations
+
+Q.narutowicz_votes = 0;
+Q.daszynski_votes = 0;
+Q.wojciechowski_votes = 0;
+Q.courtenay_votes = 0;
+
+if (Q.psl_l_choice == 'Narutowicz') {
+    Q.narutowicz_votes += Q.psl_l_pres_votes;
+}
+if (Q.psl_w_choice == 'Narutowicz') {
+    Q.narutowicz_votes += Q.psl_w_pres_votes;
+}
+
+if (Q.pps_choice == 'Daszynski') {
+    Q.daszynski_votes += Q.pps_pres_votes;
+}
+if (Q.psl_l_choice == 'Daszynski') {
+    Q.daszynski_votes += Q.psl_l_pres_votes;
+}
+if (Q.psl_w_choice == 'Daszynski') {
+    Q.daszynski_votes += Q.psl_w_pres_votes;
+}
+if (Q.psl_p_choice == 'Daszynski') {
+    Q.daszynski_votes += Q.psl_p_pres_votes;
+}
+if (Q.npr_choice == 'Daszynski') {
+    Q.daszynski_votes += Q.npr_pres_votes;
+}
+
+if (Q.psl_p_choice == 'Wojciechowski') {
+    Q.wojciechowski_votes += Q.psl_p_pres_votes;
+}
+if (Q.npr_choice == 'Wojciechowski') {
+    Q.wojciechowski_votes += Q.npr_pres_votes;
+}
+
+if (Q.bmn_choice == 'Courtenay') {
+    Q.courtenay_votes += Q.bmn_pres_votes;
+}
+if (Q.other_choice == 'Courtenay') {
+    Q.courtenay_votes += Q.other_pres_votes;
+}
+
+Q.zamoyski_votes += Q.zln_pres_votes;
+Q.zamoyski_votes += Q.pschd_pres_votes;
+Q.zamoyski_votes += Q.otherright_pres_votes;
+!}
 
 - @npr_scout: Convice the NPR to support <span style="color: #C62828;">Ignacy Daszyński</span>
 - @psl_l_scout: Convice the PSL-L to support <span style="color: #C62828;">Ignacy Daszyński</span>
@@ -224,10 +273,6 @@ max-visits: 1
 go-to: scouting
 on-arrival: {!
 if (Q.npr_relation >= 60) {
-    Q.daszynski_votes += Q.npr_pres_votes;
-    
-    Q.wojciechowski_votes -= Q.npr_pres_votes;
-
     Q.npr_choice = 'Daszynski';
    }
 !}
@@ -239,10 +284,6 @@ max-visits: 1
 go-to: scouting
 on-arrival: {!
 if (Q.psl_l_relation >= 50) {
-    Q.daszynski_votes += Q.psl_l_pres_votes;
-    
-    Q.narutowicz_votes -= Q.psl_l_pres_votes;
-
     Q.psl_l_choice = 'Daszynski';
    }
 !}
@@ -255,10 +296,6 @@ max-visits: 1
 go-to: scouting
 on-arrival: {!
 if (Q.psl_w_relation >= 60 && Q.narutowicz_votes > Q.daszynski_votes) {
-    Q.daszynski_votes += Q.psl_w_pres_votes;
-    
-    Q.narutowicz_votes -= Q.psl_w_pres_votes;
-
     Q.psl_w_choice = 'Daszynski';
    }
 !}
@@ -269,13 +306,7 @@ if (Q.psl_w_relation >= 60 && Q.narutowicz_votes > Q.daszynski_votes) {
 max-visits: 1
 go-to: scouting
 on-arrival: {!
-if (Q.npr_choice != 'Daszynski' && Q.psl_p_relation >= 70 && Q.daszynski_votes > Q.wojciechowski_votes) {
-    Q.daszynski_votes += Q.psl_p_pres_votes;
-    Q.daszynski_votes += Q.npr_pres_votes;
-    
-    Q.wojciechowski_votes -= Q.psl_p_pres_votes;
-    Q.wojciechowski_votes -= Q.npr_pres_votes;
-
+if (Q.psl_p_relation >= 70 && Q.daszynski_votes > Q.wojciechowski_votes) {
     Q.psl_p_choice = 'Daszynski';
     Q.npr_choice = 'Daszynski';
 
@@ -284,19 +315,7 @@ if (Q.npr_choice != 'Daszynski' && Q.psl_p_relation >= 70 && Q.daszynski_votes >
     Q.peasants_zln += 3;
 
     Q.psl_p_left += 1;
-   } else if (Q.npr_choice == 'Daszynski' && Q.psl_p_relation >= 70 && Q.daszynski_votes > Q.wojciechowski_votes) {
-    Q.daszynski_votes += Q.psl_p_pres_votes;
-    
-    Q.wojciechowski_votes -= Q.psl_p_pres_votes;
-
-    Q.psl_p_choice = 'Daszynski';
-
-    Q.peasants_psl_p -= 4;
-    Q.petit_psl_p -= 3;
-    Q.peasants_zln += 3;
-
-    Q.psl_p_left += 1;
-}
+   }
 !}
 
 [? if psl_p_relation >= 70 and daszynski_votes > wojciechowski_votes : They're convinced! The PSL-W will support <span style="color: #C62828;">Daszyński</span>, They have also convinced the NPR to support our candidate. ?][? if psl_p_relation < 70 or daszynski_votes <= wojciechowski_votes : They aren't convinced. They know they are more popular than us, additionally, socialism is currently unpopular so supporting a socialist candidate may be harmful to their conservative agrarian bases. We can't win this election alone, we need support from other parties. ?]
@@ -308,7 +327,50 @@ go-to: scouting
 The BMN delegates have respectfully declined supporting <span style="color: #C62828;">Daszyński</span> in the first round as a show of solidarity for minorities. perhaps we can convince them after they have dropped or after we've moved to the second round.
 
 @scoutdone
-on-arrival: round += 1; bmn_choice = 'Scatter'; courtenay_votes -= bmn_pres_votes; wojciechowski_votes += bmn_pres_votes*.5; narutowicz_votes += bmn_pres_votes*.5; courtenay_votes -= other_pres_votes; wojciechowski_votes += other_pres_votes*.5; narutowicz_votes += other_pres_votes*.5
+on-arrival: {!
+Q.round = 1;
+
+Q.bmn_choice = 'Scatter';
+Q.other_choice = 'Scatter';
+
+Q.narutowicz_votes = 0;
+Q.daszynski_votes = 0;
+Q.wojciechowski_votes = 0;
+Q.courtenay_votes = 0;
+
+var endorsements = [
+    [Q.pps_choice, Q.pps_pres_votes],
+    [Q.psl_l_choice, Q.psl_l_pres_votes],
+    [Q.psl_w_choice, Q.psl_w_pres_votes],
+    [Q.psl_p_choice, Q.psl_p_pres_votes],
+    [Q.npr_choice, Q.npr_pres_votes],
+    [Q.bmn_choice, Q.bmn_pres_votes],
+    [Q.other_choice, Q.other_pres_votes]
+];
+
+for (var party of endorsements) {
+
+    var choice = party[0];
+    var votes = party[1];
+
+    if (choice == 'Daszynski') {
+        Q.daszynski_votes += votes;
+    } else if (choice == 'Narutowicz') {
+        Q.narutowicz_votes += votes;
+    } else if (choice == 'Wojciechowski') {
+        Q.wojciechowski_votes += votes;
+    } else if (choice == 'Courtenay') {
+        Q.courtenay_votes += votes;
+    } else if (choice == 'Scatter') {
+        Q.narutowicz_votes += votes * 0.5;
+        Q.wojciechowski_votes += votes * 0.5;
+    } else if (choice == 'ScatterDaszynski') {
+        Q.daszynski_votes += votes * 0.66;
+        Q.narutowicz_votes += votes * 0.17;
+        Q.wojciechowski_votes += votes * 0.17;
+    }
+}
+!}
 
 The first round of voting has concluded.
 
@@ -340,50 +402,36 @@ go-to: secondround
 max-visits: 1
 on-arrival: {!
 Q.pps_choice = 'Narutowicz';
-Q.daszynski_votes -= Q.daszynski_votes;
-Q.narutowicz_votes += Q.pps_pres_votes;
-
 Q.workers_pps -= 2;
 
 if (Q.psl_w_choice != 'Narutowicz') {
     Q.psl_w_choice = 'Narutowicz';
     Q.npr_choice = 'Narutowicz';
-    Q.narutowicz_votes += Q.psl_w_pres_votes;
-    Q.narutowicz_votes += Q.npr_pres_votes;
 
     Q.internationalist_dissent += 8;
-    Q.center_dissent += 5;
-    Q.reformist_dissent += 5;
+    Q.center_dissent += 8;
+    Q.reformist_dissent += 8;
     Q.nationalist_dissent += 8;
+
     Q.workers_pps -= 2;
     Q.peasants_pps -= 4;
-   }
+    }
 
 if (Q.psl_l_choice == 'Daszynski') {
     Q.psl_l_choice = 'Narutowicz';
-    Q.narutowicz_votes += Q.psl_l_pres_votes;
-   }
+}
 
 if (Q.npr_choice == 'Daszynski') {
-    Q.npr_choice = 'Narutowicz';
-    Q.narutowicz_votes += Q.npr_pres_votes;
-   }
+    Q.npr_choice = 'Wojciechowski';
+}
 
 if (Q.psl_p_choice == 'Daszynski') {
     Q.psl_p_choice = 'Wojciechowski';
-    Q.wojciechowski_votes += Q.psl_p_pres_votes;
-   }
+}
 
 if (Q.bmn_choice == 'ScatterDaszynski') {
     Q.bmn_choice = 'Scatter';
-
-    Q.wojciechowski_votes += Q.bmn_pres_votes*.17;
-    Q.narutowicz_votes += Q.bmn_pres_votes*.16;
-    Q.daszynski_votes -= Q.bmn_pres_votes*.33;
-    Q.wojciechowski_votes += Q.other_pres_votes*.17;
-    Q.narutowicz_votes += Q.other_pres_votes*.16;
-    Q.daszynski_votes -= Q.other_pres_votes*.33;
-   }
+}
 !}
 
 [? if psl_w_choice != 'Narutowicz' : This is unprecedented! despite recieving support from the PSL-W and with Narutowicz declining to stand, we ?][? if psl_w_choice = 'Narutowicz' : We ?] have decided to dropout of the election and instead support Narutowicz against the right[? if psl_w_choice = 'Narutowicz' : . ?][? if psl_w_choice != 'Narutowicz' : ? Our party is displeased about our shift in support, our voter base will be displeased. ?]
@@ -392,14 +440,6 @@ if (Q.bmn_choice == 'ScatterDaszynski') {
 go-to: secondround
 on-arrival: {!
 if (Q.bmn_relation >= 70) {
-    Q.daszynski_votes += Q.bmn_pres_votes*.33;
-    Q.wojciechowski_votes -= Q.bmn_pres_votes*.17;
-    Q.narutowicz_votes -= Q.bmn_pres_votes*.16;
-
-    Q.wojciechowski_votes -= Q.other_pres_votes*.17;
-    Q.narutowicz_votes -= Q.other_pres_votes*.16;
-    Q.daszynski_votes += Q.other_pres_votes*.33;
-
     Q.bmn_choice = 'ScatterDaszynski';
    }
 !}
