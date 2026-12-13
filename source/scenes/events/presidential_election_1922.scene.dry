@@ -25,6 +25,10 @@ Q.zamoyski_dropped = 0;
 
 Q.election_finished = 0;
 Q.election_winner = '0';
+Q.candidate = 0;
+Q.candidates_alive = 0;
+Q.lowest_votes = 0;
+Q.lowest_candidate = '';
 
 Q.round = 1;
 
@@ -151,7 +155,7 @@ title: So, what is our decision? Should we run our own candidate?
 
 @daszynskielection
 subtitle: This is the default choice 
-on-arrival: pps_choice = 'Daszynski'; daszynski_votes = pps_pres_votes
+on-arrival: pps_choice = 'Daszynski'
 face-image: img/portraits/DaszyńskiIgnacy.jpg
 
 We have chosen to field Ignacy Daszyński, one of the founder of PPS and a unifying figure in our party.
@@ -259,7 +263,7 @@ go-to: scouting if round = 1; secondround if round = 2
 
 [? if npr_choice == 'Wojciechowski' : - NPR ?]
 
-[? if bmn_choice == 'Wojciechowski' : - PPS ?]
+[? if pps_choice == 'Wojciechowski' : - PPS ?]
 
 **<span style="color: #E3AF34;">Baudouin de Courtenay</span>** - supported by:
 
@@ -308,7 +312,7 @@ if (Q.psl_w_relation >= 65 && Q.narutowicz_votes > Q.daszynski_votes) {
    }
 !}
 
-[? if psl_w_relation >= 65 and narutowicz_votes > wojciechowski_votes : They're convinced! The PSL-W will support <span style="color: #C62828;">Daszyński</span>. ?][? if psl_w_relation < 65 or daszynski_votes <= narutowicz_votes : They aren't convinced. Our relationship with them is quite poor and they know that they are more popular than us, We can't win this election alone, we need support from other parties. ?]
+[? if psl_w_relation >= 65 and narutowicz_votes > daszynski_votes : They're convinced! The PSL-W will support <span style="color: #C62828;">Daszyński</span>. ?][? if psl_w_relation < 65 or narutowicz_votes <= daszynski_votes : They aren't convinced. Our relationship with them is quite poor and they know that they are more popular than us, We can't win this election alone, we need support from other parties. ?]
 
 @psl_p_scout
 max-visits: 1
@@ -326,7 +330,7 @@ if (Q.psl_p_relation >= 70 && Q.daszynski_votes > Q.wojciechowski_votes) {
    }
 !}
 
-[? if psl_p_relation >= 70 and daszynski_votes > wojciechowski_votes : They're convinced! The PSL-W will support <span style="color: #C62828;">Daszyński</span>, They have also convinced the NPR to support our candidate. ?][? if psl_p_relation < 70 or daszynski_votes <= wojciechowski_votes : They aren't convinced. They know they are more popular than us, additionally, socialism is currently unpopular so supporting a socialist candidate may be harmful to their conservative agrarian bases. We can't win this election alone, we need support from other parties. ?]
+[? if psl_p_relation >= 70 and daszynski_votes > wojciechowski_votes : They're convinced! The PSL-P will support <span style="color: #C62828;">Daszyński</span>, They have also convinced the NPR to support our candidate. ?][? if psl_p_relation < 70 or daszynski_votes <= wojciechowski_votes : They aren't convinced. They know they are more popular than us, additionally, socialism is currently unpopular so supporting a socialist candidate may be harmful to their conservative agrarian bases. We can't win this election alone, we need support from other parties. ?]
 
 @bmn_scout
 max-visits: 1
@@ -389,7 +393,7 @@ Q.courtenay_votes = Math.round(Q.courtenay_votes*10)/10;
 Q.zamoyski_votes = Math.round(Q.zamoyski_votes*10)/10;
 !}
 on-departure: {!
-Q.round = 2
+Q.round = 2;
 Q.bmn_choice = 'Scatter';
 Q.other_choice = 'Scatter';
 !}
@@ -437,7 +441,7 @@ if (Q.psl_w_choice != 'Narutowicz') {
 
     Q.workers_pps -= 2;
     Q.peasants_pps -= 4;
-    }
+}
 
 if (Q.psl_l_choice == 'Daszynski') {
     Q.psl_l_choice = 'Narutowicz';
@@ -471,7 +475,7 @@ if (Q.bmn_relation >= 70) {
 
 @scoutdone2
 on-arrival: {!
-candidates_alive = 0;
+Q.candidates_alive = 0;
 Q.narutowicz_votes = 0;
 Q.daszynski_votes = 0;
 Q.wojciechowski_votes = 0;
@@ -539,87 +543,81 @@ if (Q.zamoyski_dropped == 0) {
 }
 
 if (Q.round >= 2 && Q.candidates_alive > 2) {
-    var Q.lowest_votes = 999999;
-    var Q.lowest_candidate = '';
+    Q.lowest_votes = 999999;
+    Q.lowest_candidate = '';
 
     if (Q.narutowicz_dropped == 0 && Q.narutowicz_votes < Q.lowest_votes) {
-        lowest_votes = Q.narutowicz_votes;
-        lowest_candidate = 'Narutowicz';
+        Q.lowest_votes = Q.narutowicz_votes;
+        Q.lowest_candidate = 'Narutowicz';
     }
 
     if (Q.daszynski_dropped == 0 && Q.daszynski_votes < Q.lowest_votes) {
-        lowest_votes = Q.daszynski_votes;
-        lowest_candidate = 'Daszynski';
+        Q.lowest_votes = Q.daszynski_votes;
+        Q.lowest_candidate = 'Daszynski';
     }
 
-    if (Q.wojciechowski_dropped == 0 && Q.wojciechowski_votes < lowest_votes) {
-        lowest_votes = Q.wojciechowski_votes;
-        lowest_candidate = 'Wojciechowski';
+    if (Q.wojciechowski_dropped == 0 && Q.wojciechowski_votes < Q.lowest_votes) {
+        Q.lowest_votes = Q.wojciechowski_votes;
+        Q.lowest_candidate = 'Wojciechowski';
     }
 
-    if (Q.courtenay_dropped == 0 && Q.courtenay_votes < lowest_votes) {
-        lowest_votes = Q.courtenay_votes;
-        lowest_candidate = 'Courtenay';
+    if (Q.courtenay_dropped == 0 && Q.courtenay_votes < Q.lowest_votes) {
+        Q.lowest_votes = Q.courtenay_votes;
+        Q.lowest_candidate = 'Courtenay';
     }
 
-    if (Q.zamoyski_dropped == 0 && Q.zamoyski_votes < lowest_votes) {
-        lowest_votes = Q.zamoyski_votes;
-        lowest_candidate = 'Zamoyski';
+    if (Q.zamoyski_dropped == 0 && Q.zamoyski_votes < Q.lowest_votes) {
+        Q.lowest_votes = Q.zamoyski_votes;
+        Q.lowest_candidate = 'Zamoyski';
     }
 
     if (Q.lowest_candidate == 'Narutowicz') {
         Q.narutowicz_dropped = 1;
-    } else if (lowest_candidate == 'Daszynski') {
+    } else if (Q.lowest_candidate == 'Daszynski') {
         Q.daszynski_dropped = 1;
-    } else if (lowest_candidate == 'Wojciechowski') {
+    } else if (Q.lowest_candidate == 'Wojciechowski') {
         Q.wojciechowski_dropped = 1;
-    } else if (lowest_candidate == 'Courtenay') {
+    } else if (Q.lowest_candidate == 'Courtenay') {
         Q.courtenay_dropped = 1;
-    } else if (lowest_candidate == 'Zamoyski') {
+    } else if (Q.lowest_candidate == 'Zamoyski') {
         Q.zamoyski_dropped = 1;
     }
 }
 
-if (candidates_alive <= 2) {
+if (Q.candidates_alive <= 2) {
     Q.election_finished = 1;
 
-    lowest_votes = -1;
-    lowest_candidate = '';
+    Q.lowest_votes = -1;
+    Q.lowest_candidate = '';
 
-    if (Q.narutowicz_dropped == 0 && Q.narutowicz_votes > lowest_votes) {
-        lowest_votes = Q.narutowicz_votes;
-        lowest_candidate = 'Narutowicz';
+    if (Q.narutowicz_dropped == 0 && Q.narutowicz_votes > Q.lowest_votes) {
+        Q.lowest_votes = Q.narutowicz_votes;
+        Q.lowest_candidate = 'Narutowicz';
     }
 
-    if (Q.daszynski_dropped == 0 && Q.daszynski_votes > lowest_votes) {
-        lowest_votes = Q.daszynski_votes;
-        lowest_candidate = 'Daszynski';
+    if (Q.daszynski_dropped == 0 && Q.daszynski_votes > Q.lowest_votes) {
+        Q.lowest_votes = Q.daszynski_votes;
+        Q.lowest_candidate = 'Daszynski';
     }
 
-    if (Q.wojciechowski_dropped == 0 && Q.wojciechowski_votes > lowest_votes) {
-        lowest_votes = Q.wojciechowski_votes;
-        lowest_candidate = 'Wojciechowski';
+    if (Q.wojciechowski_dropped == 0 && Q.wojciechowski_votes > Q.lowest_votes) {
+        Q.lowest_votes = Q.wojciechowski_votes;
+        Q.lowest_candidate = 'Wojciechowski';
     }
 
-    if (Q.courtenay_dropped == 0 && Q.courtenay_votes > lowest_votes) {
-        lowest_votes = Q.courtenay_votes;
-        lowest_candidate = 'Courtenay';
+    if (Q.courtenay_dropped == 0 && Q.courtenay_votes > Q.lowest_votes) {
+        Q.lowest_votes = Q.courtenay_votes;
+        Q.lowest_candidate = 'Courtenay';
     }
 
-    if (Q.zamoyski_dropped == 0 && Q.zamoyski_votes > lowest_votes) {
-        lowest_votes = Q.zamoyski_votes;
-        lowest_candidate = 'Zamoyski';
+    if (Q.zamoyski_dropped == 0 && Q.zamoyski_votes > Q.lowest_votes) {
+        Q.lowest_votes = Q.zamoyski_votes;
+        Q.lowest_candidate = 'Zamoyski';
     }
 
-    Q.election_winner = lowest_candidate;
+    Q.election_winner = Q.lowest_candidate;
 }
 !}
-on-departure: {!
-if (Q.election_finished == 0) {
-    Q.round += 1;
-}
-!}
-
 The [+ round : round +] round of voting has concluded.
 
 **<span style="color: #C62828;">Ignacy Daszyński</span>**: [? if daszynski_dropped == 0 : [+ daszynski_votes +]% ?][? if daszynski_dropped == 1 : Dropped Out ?]
@@ -632,44 +630,25 @@ The [+ round : round +] round of voting has concluded.
 
 **<span style="color: #302060;">Maurycy Zamoyski</span>**: [? if zamoyski_dropped == 0 : [+ zamoyski_votes +]% ?][? if zamoyski_dropped == 1 : Dropped Out ?]
 
-No plurality yet, the lowest party now would be dropped in the next round.
+- @next_round: Proceed to the next round of voting.
+- @election_finish: After a tumultuous round of voting, the Sejm and Senat has elected the first President of the Polish Republic.
 
-- @daszynski_drop
+@next_round
+view-if: election_finished == 0
+on-arrival: round += 1
+go-to: scoutdone2
 
-@daszynski_drop
-on-arrival: {!
-Q.pps_choice = 'Narutowicz';
-Q.workers_pps -= 2;
+@election_finish
+view-if: election_finished == 1
 
-if (Q.psl_w_choice != 'Narutowicz') {
-    Q.psl_w_choice = 'Narutowicz';
-    Q.npr_choice = 'Narutowicz';
+The first President of the young Polish Republic is...
 
-    Q.internationalist_dissent += 8;
-    Q.center_dissent += 8;
-    Q.reformist_dissent += 8;
-    Q.nationalist_dissent += 8;
+- @narutowicz_win: Gabriel Narutowicz!
 
-    Q.workers_pps -= 2;
-    Q.peasants_pps -= 4;
-    }
+@narutowicz_win
+on-arrival: instability += 1; president = 'Narutowicz'
 
-if (Q.psl_l_choice == 'Daszynski') {
-    Q.psl_l_choice = 'Narutowicz';
-}
-
-if (Q.npr_choice == 'Daszynski' && Q.w) {
-    Q.npr_choice = 'Wojciechowski';
-}
-
-if (Q.psl_p_choice == 'Daszynski') {
-    Q.psl_p_choice = 'Wojciechowski';
-}
-
-if (Q.bmn_choice == 'ScatterDaszynski') {
-    Q.bmn_choice = 'Scatter';
-}
-!}
+Narutowicz W
 
 @narutowiczelection
 unavailable-subtitle: WIP
