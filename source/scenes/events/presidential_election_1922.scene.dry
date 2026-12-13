@@ -618,6 +618,7 @@ if (Q.candidates_alive <= 2) {
     Q.election_winner = Q.lowest_candidate;
 }
 !}
+
 The [+ round : round +] round of voting has concluded.
 
 **<span style="color: #C62828;">Ignacy Daszyński</span>**: [? if daszynski_dropped == 0 : [+ daszynski_votes +]% ?][? if daszynski_dropped == 1 : Dropped Out ?]
