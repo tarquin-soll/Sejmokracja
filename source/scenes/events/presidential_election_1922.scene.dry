@@ -1,6 +1,6 @@
 title: 1922 Presidential Election 
-subtitle: The first presidential election of our young Republic.
-view-if: year = 1922 and month >= 2
+subtitle: The first Presidential Election of our young Republic.
+view-if: year = 1922 and month >= 11
 max-visits: 1
 priority: -2
 new-page: true
@@ -48,11 +48,15 @@ Q.otherright_choice = 'Zamoyski';
 
 =  1922 Presidential Election
 
-Its time to view the candidates. Now, Piłsudski is expected to run after calls for him to contend from moderates, <span style="color: #c00000;">socialists</span>, and even some right-wing followers- wait, what? Piłsudski isnt running? 
+The Presidential Election is here, although many political spectator would argue that the Presidency is neutered and made to be largely ceremonial by the March Constitution to be dependent on the Sejm, it is still a vital role to hold or to be held by our respective allies nonetheless.
 
-It seems that Marshal Piłsudski has decided not to run for the presidential election due to the constitution limiting the powers of the head of state, instead, he will attempt to rally the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** parties  towards a unity candidate he supports.
+The President holds power in appointing the Prime Minister and the Ministers respectfully within the constitutional limit, granting clemency to individuals and the President also represents the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** state abroad.
 
-After his decision to not run as a candidate, many parties have been left scrambling to put forward a candidate that is **not** Piłsudski, due to this decision coming close to the presidential elections.
+Now, Piłsudski is expected to run after calls for him to contend from moderates, <span style="color: #c00000;">socialists</span>, and even some right-wing followers, however, it seems that Marshal Piłsudski has decided not to run for the presidential election due to the constitution limiting the powers of the head of state.
+
+Instead, he will attempt to rally the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** parties towards a unity candidate he supports.
+
+After his decision to not run as a candidate, many parties have been left scrambling to put forward a replacement candidate for Piłsudski, as his withdrawal comes so close to the presidential elections.
 
 - @who
 
@@ -60,9 +64,9 @@ After his decision to not run as a candidate, many parties have been left scramb
 title: Who will be the successor of Piłsudski?
 subtitle: Good question.
 
-Without a unifying figure such as Piłsudski around, many fear the ChZJN might win the presidency, however, Piłsudski must have a plan, right? He wouldnt have dropped out without having a plan.
+Without a unifying figure such as Piłsudski around, many moderates fear the ChZJN might win the presidency, however, Piłsudski must have a plan, right? He wouldnt have dropped out without having a plan.
 
-Now, from all these possible candidates, Piłsudski's first choice is..
+Now, from all these possible candidates, Piłsudski's first choice is...
 
 - @witos
 
@@ -70,7 +74,7 @@ Now, from all these possible candidates, Piłsudski's first choice is..
 title: Witos Wincenty.
 face-image: img/portraits/WitosWincenty.jpeg
 
-Witos Wincenty, former Prime Minister, a moderate and leader of the PSL-P, has been suggested as a unity candidate against the ChZJN by Piłsudski, however he has declined the candidacy, and Piłsudski starts searching for someone else. Now, who is second on his list..
+Witos Wincenty, former Prime Minister, a moderate and leader of the PSL-P, has been suggested as a unity candidate against the ChZJN by Piłsudski, however he has declined the candidacy, and Piłsudski starts searching for someone else.
 
 - @narutowicz
 
@@ -78,7 +82,7 @@ Witos Wincenty, former Prime Minister, a moderate and leader of the PSL-P, has b
 title: Gabriel Narutowicz.
 face-image: img/Narutowicz_Pilsudski.jpg
 
-Piłsudski talks with Gabriel Narutowitcz, a friend of his and former Public Works and Foreign minister, to discuss his candidacy agaisnt the ChZJN, after Wicenty refused to take the candidacy.
+Piłsudski talks with Gabriel Narutowitcz, a friend of his and former Public Works and Foreign Minister, to discuss his candidacy agaisnt the ChZJN, after Wicenty refused to take the candidacy.
 
 Piłsudski attempts to convince Narutowicz...
 
@@ -95,12 +99,13 @@ For better or worse, Narutowicz did not secure the support of the moderates, How
 - @candidate
 
 @candidate
-title: What other candidates will be present in the <span class="wide_tooltip-wrap">campaign trail<span class="wide_tooltip-tip"><img src="img/campaign_trail.webp">good game</span></span>?
+title: What other candidates will be present on the <span class="wide_tooltip-wrap">campaign trail<span class="wide_tooltip-tip"><img src="img/campaign_trail.webp">good game</span></span>?
 
 - @zamoyski
 - @courtenay
 - @wojciechowski
 - @communist
+- @pps: We're familiar with the candidates present, So, what is our decision? Should we run our own candidate?
 
 @zamoyski
 title: Maurycy Zamoyski.
@@ -110,7 +115,7 @@ go-to: candidate
 max-visits: 1
 face-image: img/portraits/ZamoyskiMaurycy.jpg
 
-Maurycy Zamoyski, one of **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">and</span>**'s wealthiest landowners and its envoy to **<span style="color: #000091;">Pa</span><span style="color: #CCC;">r</span><span style="color: #E1000F;">is</span>** is the chosen candidate of the ChZJN. His nationalist and aristocratic background, combined with his experience in foreign affairs as part of the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** delegation to the **Paris Conference**, which concluded with the signing of the **Treaty of Versailles**, makes him the preferred candidate of the ChZJN.
+Maurycy Zamoyski, one of **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">and</span>**'s wealthiest landowners and its envoy to Paris is the chosen candidate of the ChZJN. His nationalist and aristocratic background, combined with his experience in foreign affairs as part of the **<span style="color: #CCC;">Pol</span><span style="color: #DC143C;">ish</span>** delegation to the Paris Conference, which concluded with the signing of the Treaty of Versailles, makes him the preferred candidate of the ChZJN.
 
 His candidacy is supported by the ChZJN.
 
@@ -330,7 +335,7 @@ if (Q.psl_p_relation >= 70 && Q.daszynski_votes > Q.wojciechowski_votes) {
    }
 !}
 
-[? if psl_p_relation >= 70 and daszynski_votes > wojciechowski_votes : They're convinced! The PSL-P will support <span style="color: #C62828;">Daszyński</span>, They have also convinced the NPR to support our candidate. ?][? if psl_p_relation < 70 or daszynski_votes <= wojciechowski_votes : They aren't convinced. They know they are more popular than us, additionally, socialism is currently unpopular so supporting a socialist candidate may be harmful to their conservative agrarian bases. We can't win this election alone, we need support from other parties. ?]
+[? if psl_p_relation >= 70 and daszynski_votes > wojciechowski_votes : They're convinced! The PSL-P will support <span style="color: #C62828;">Daszyński</span>, They have also convinced the NPR to support our candidate. ?][? if psl_p_relation < 70 or daszynski_votes <= wojciechowski_votes : They aren't convinced. They know they are more popular than us, additionally,  <span style="color: #c00000;">socialism</span> is currently unpopular so supporting a  <span style="color: #c00000;">socialists</span> candidate may be harmful to their  <span style="color: #3A6538;">conservative agrarian</span> base. We can't win this election alone, we need support from other parties. ?]
 
 @bmn_scout
 max-visits: 1
