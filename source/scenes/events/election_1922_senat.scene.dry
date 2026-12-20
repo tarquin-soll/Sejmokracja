@@ -76,7 +76,7 @@ for (var party of Q.parties) {
 };
 
 Q.left_sn = Q.kpp_sn + Q.pps_sn + (Q.npr_sn*0.4) + Q.psl_l_sn + (Q.psl_w_sn*0.3);
-Q.center_sn = (Q.psl_w_sn*0.7) + (Q.psl_p_sn*0.6) + Q.bmn_sn + Q.other_sn;
+Q.center_sn = Q.npr_sn + (Q.pps_sn*0.5) + (Q.psl_w_sn*0.7) + (Q.psl_p_sn*0.6) + Q.bmn_sn + Q.other_sn;
 Q.right_sn = (Q.npr_sn*0.6) + Q.otherright_sn + Q.zln_sn + Q.pschd_sn + (Q.psl_p_sn*0.4);
 
 Q.left_dominant_sn = 0;
